@@ -139,6 +139,8 @@ footer a{color:#fff}
 .tag.ucl{background:#0d1b4c;color:#fff}
 .sth{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:800;font-size:26px;margin:30px 0 6px}
 .sth:first-child{margin-top:4px}
+.clb{display:none;font-weight:400;font-size:13px;color:var(--mute)}
+@media (max-width:600px){.clb{display:block}}
 .st tr.me td{background:var(--card);font-weight:800}
 .st tr.me .tm{color:light-dark(var(--blue),var(--gold))}
 .zb{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
@@ -173,11 +175,13 @@ footer a{color:#fff}
     <button class="chip" data-f="all" aria-pressed="false">Tous</button>
     <button class="chip" data-h="1" aria-pressed="false">Domicile seulement</button>
     <button class="chip" data-f="table" aria-pressed="false">Classement</button>
+    <button class="chip" data-f="scorers" aria-pressed="false">Top buteurs</button>
     
     <button class="chip" data-f="trend" aria-pressed="false">Tendances</button>
   </div>
   <div id="list"></div>
   <div id="table" hidden></div>
+  <div id="scorers" hidden></div>
   <div id="players" hidden></div>
   <div id="trend" hidden>
     <div class="tf">
@@ -283,6 +287,10 @@ if(SU.length){
 <div class="legend">${Object.entries(DATA.standings_ucl_zones||{}).map(([k,lab])=>`<span><i class="zb z-${esc(k)}"></i>${esc(lab)}</span>`).join('')}<span><i class="zb"></i>Éliminé</span></div>
 <p class="note">Source du classement : ${esc(DATA.standings_ucl_source||'')}.</p>`);
 }
+// meilleurs buteurs : [rang, joueur, club, buts, buts sur penalty]
+const tblB=R=>`<div class="stw"><table class="st"><thead><tr><th>#</th><th class="tm">Joueur</th><th class="tm xs">Club</th><th>Buts</th><th>dont pén.</th></tr></thead><tbody>${R.map(([r,n,c,b,p])=>`<tr class="${/paris saint|^psg$/i.test(c)?'me':''}"><td class="rk">${Number(r)}</td><td class="tm">${esc(n)}<div class="clb">${esc(c)}</div></td><td class="tm xs">${esc(c)}</td><td class="pt">${Number(b)}</td><td>${Number(p)}</td></tr>`).join('')}</tbody></table></div>`;
+const B1=DATA.scorers_l1||[],B2=DATA.scorers_ucl||[];
+document.getElementById('scorers').innerHTML=(B1.length||B2.length)?`${B1.length?`<h3 class="sth">Ligue 1</h3>${tblB(B1)}`:''}${B2.length?`<h3 class="sth">Ligue des Champions</h3>${tblB(B2)}`:''}<p class="note">Les 5 premiers de chaque compétition (ex æquo inclus), joueurs du PSG mis en évidence. « dont pén. » : buts marqués sur penalty. Source : ${esc(DATA.scorers_source||'')}.</p>`:'<p class="empty">Classement des buteurs indisponible pour le moment.</p>';
 document.getElementById('players').innerHTML=P.length?`<div class="pl">${P.map((x,i)=>`
   <article class="pc ${i===0?'top':''}">
     <span class="rk">${i+1}${i===0?'er':'e'}</span>
@@ -349,9 +357,9 @@ const plot=()=>{
 const ro=new ResizeObserver(plot);ro.observe(svg);
 document.querySelectorAll('[data-t]').forEach(b=>b.addEventListener('click',()=>{T=b.dataset.t;document.querySelectorAll('[data-t]').forEach(x=>x.setAttribute('aria-pressed',x===b));drawTrend()}));
 
-const show=()=>{const pl=F==='players',tr=F==='trend',tb=F==='table',mt=!pl&&!tr&&!tb;
-  $('players').hidden=!pl;$('trend').hidden=!tr;$('table').hidden=!tb;$('list').hidden=!mt;$('mnote').hidden=!mt;
-  $('ttl').textContent=pl?'Les joueurs':tr?'Les tendances':tb?'Le classement':'Les matchs';
+const show=()=>{const pl=F==='players',tr=F==='trend',tb=F==='table',sc=F==='scorers',mt=!pl&&!tr&&!tb&&!sc;
+  $('players').hidden=!pl;$('trend').hidden=!tr;$('table').hidden=!tb;$('scorers').hidden=!sc;$('list').hidden=!mt;$('mnote').hidden=!mt;
+  $('ttl').textContent=pl?'Les joueurs':tr?'Les tendances':tb?'Le classement':sc?'Les meilleurs buteurs':'Les matchs';
   document.querySelector('[data-h]').hidden=!mt;
   if(mt)render();if(tr)drawTrend();};
 document.querySelectorAll('.bar .chip').forEach(b=>b.addEventListener('click',()=>{
