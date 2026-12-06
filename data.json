@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T19:24+01:00",
+ "updated": "2026-12-06T19:29+01:00",
  "sources": "foot-direct.com, page de l'équipe du PSG (mise à jour automatique).",
  "rank": 1,
  "matches": [
@@ -1159,86 +1159,65 @@
   "ranking--qualifying--2": "Play-off"
  },
  "standings_ucl_source": "foot-direct.com, classement de la phase de ligue de la Ligue des Champions",
- "scorers_l1": [
+ "scorers_source": "classements des buteurs de foot-direct.com (40 premiers buteurs de chaque compétition)",
+ "scorers_psg_l1": [
   [
    1,
-   "E. Lepaul",
-   "Stade Rennais FC",
-   11,
-   5
+   "Ferran Torres",
+   "PSG",
+   6,
+   0
   ],
   [
    2,
-   "L. Sinayoko",
-   "Paris FC",
-   9,
-   3
-  ],
-  [
-   2,
-   "E. Wahi",
-   "OGC Nice",
-   9,
-   2
-  ],
-  [
-   2,
-   "A. Gouiri",
-   "",
-   9,
+   "S. Mayulu",
+   "PSG",
+   4,
    1
   ],
   [
-   5,
-   "C. Archer",
-   "AJ Auxerre",
-   7,
+   3,
+   "Marquinhos",
+   "PSG",
+   3,
+   0
+  ],
+  [
+   3,
+   "A. Hakimi",
+   "PSG",
+   3,
    0
   ]
  ],
- "scorers_ucl": [
+ "scorers_psg_ucl": [
   [
    1,
-   "T. Douvikas",
-   "Como",
-   6,
+   "O. Dembélé",
+   "PSG",
+   4,
+   1
+  ],
+  [
+   1,
+   "Fabián Ruiz",
+   "PSG",
+   4,
    0
   ],
   [
-   1,
-   "L. Suárez",
-   "Sporting Clube de Portugal",
-   6,
-   3
-  ],
-  [
-   1,
-   "K. Mbappé",
-   "Real Madrid CF",
-   6,
+   3,
+   "Ferran Torres",
+   "PSG",
+   3,
    0
   ],
   [
-   4,
-   "N. Tresoldi",
-   "Club Bruges",
-   5,
-   2
-  ],
-  [
-   4,
-   "D. Malen",
-   "",
-   5,
-   3
-  ],
-  [
-   4,
-   "E. Haaland",
-   "Manchester City FC",
-   5,
+   3,
+   "D. Doué",
+   "PSG",
+   3,
    0
   ]
- ],
- "scorers_source": "foot-direct.com, classements des buteurs"
+ ]
 }
