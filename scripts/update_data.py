@@ -312,13 +312,59 @@ def maj_classement_ucl(data: dict) -> str:
     return f"classement de Ligue des Champions lu ({len(lignes)} équipes)"
 
 
+# ---------------------------------------------------------------- meilleurs buteurs (Ligue 1 et Ligue des Champions)
+BUTEURS = {
+    "scorers_l1": "https://www.foot-direct.com/france/ligue-1/classement-buteurs",
+    "scorers_ucl": "https://www.foot-direct.com/europe/ligue-des-champions-uefa/classement-buteurs",
+}
+TOP_BUTEURS = 5  # les 5 premiers (ex æquo inclus)
+
+
+def lire_buteurs(url: str) -> list:
+    """Classement des buteurs : [rang, joueur, club, buts, buts sur penalty]."""
+    page = telecharger(url)
+    debut = page.find("<tbody", page.find("<table"))
+    fin = page.find("</tbody>", debut)
+    if debut < 0 or fin < 0:
+        raise RuntimeError("tableau des buteurs introuvable (la page a peut-être changé).")
+    lignes, rang = [], 0
+    for n, contenu in enumerate(re.findall(r"<tr[^>]*>(.*?)</tr>", page[debut:fin], re.S), start=1):
+        cases = re.findall(r"<td[^>]*>(.*?)</td>", contenu, re.S)
+        if len(cases) < 4:
+            continue
+        r = nettoie(cases[0])
+        rang = int(r) if r.isdigit() else (rang or n)  # « - » = ex æquo avec la ligne du dessus
+        if rang > TOP_BUTEURS:
+            break
+        club = re.search(r'alt="([^"]*)"', cases[1])
+        try:
+            buts, penalties = int(nettoie(cases[2])), int(nettoie(cases[3]))
+        except ValueError:
+            continue
+        lignes.append([rang, nettoie(cases[1]), htmllib.unescape(club.group(1)) if club else "", buts, penalties])
+    if not lignes:
+        raise RuntimeError("aucun buteur lu.")
+    return lignes
+
+
+def maj_buteurs(data: dict) -> str:
+    lus = []
+    for cle, url in BUTEURS.items():
+        data[cle] = lire_buteurs(url)
+        lus.append(str(len(data[cle])))
+    data["scorers_source"] = "foot-direct.com, classements des buteurs"
+    return f"meilleurs buteurs lus ({' + '.join(lus)} joueurs)"
+
+
 # ---------------------------------------------------------------- programme
 def main() -> int:
     data = charger()
-    cles = ("matches", "rank", "standings", "standings_zones", "standings_ucl", "standings_ucl_zones", "fd_comp")
+    cles = ("matches", "rank", "standings", "standings_zones", "standings_ucl", "standings_ucl_zones",
+            "scorers_l1", "scorers_ucl", "fd_comp")
     avant = json.dumps({k: data.get(k) for k in cles}, ensure_ascii=False)
     # les classements sont lus à chaque fois, indépendamment des matchs
-    for nom, fonction in (("Ligue 1", maj_classement), ("Ligue des Champions", maj_classement_ucl)):
+    for nom, fonction in (("Ligue 1", maj_classement), ("Ligue des Champions", maj_classement_ucl),
+                         ("des buteurs", maj_buteurs)):
         try:
             print(fonction(data))
         except Exception as e:
