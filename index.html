@@ -287,10 +287,10 @@ if(SU.length){
 <div class="legend">${Object.entries(DATA.standings_ucl_zones||{}).map(([k,lab])=>`<span><i class="zb z-${esc(k)}"></i>${esc(lab)}</span>`).join('')}<span><i class="zb"></i>Éliminé</span></div>
 <p class="note">Source du classement : ${esc(DATA.standings_ucl_source||'')}.</p>`);
 }
-// meilleurs buteurs : [rang, joueur, club, buts, buts sur penalty]
-const tblB=R=>`<div class="stw"><table class="st"><thead><tr><th>#</th><th class="tm">Joueur</th><th class="tm xs">Club</th><th>Buts</th><th>dont pén.</th></tr></thead><tbody>${R.map(([r,n,c,b,p])=>`<tr class="${/paris saint|^psg$/i.test(c)?'me':''}"><td class="rk">${Number(r)}</td><td class="tm">${esc(n)}<div class="clb">${esc(c)}</div></td><td class="tm xs">${esc(c)}</td><td class="pt">${Number(b)}</td><td>${Number(p)}</td></tr>`).join('')}</tbody></table></div>`;
-const B1=DATA.scorers_l1||[],B2=DATA.scorers_ucl||[];
-document.getElementById('scorers').innerHTML=(B1.length||B2.length)?`${B1.length?`<h3 class="sth">Ligue 1</h3>${tblB(B1)}`:''}${B2.length?`<h3 class="sth">Ligue des Champions</h3>${tblB(B2)}`:''}<p class="note">Les 5 premiers de chaque compétition (ex æquo inclus), joueurs du PSG mis en évidence. « dont pén. » : buts marqués sur penalty. Source : ${esc(DATA.scorers_source||'')}.</p>`:'<p class="empty">Classement des buteurs indisponible pour le moment.</p>';
+// meilleurs buteurs du PSG : [rang, joueur, club, buts, buts sur penalty]
+const tblB=R=>`<div class="stw"><table class="st"><thead><tr><th>#</th><th class="tm">Joueur</th><th>Buts</th><th>dont pén.</th></tr></thead><tbody>${R.map(([r,n,c,b,p])=>`<tr><td class="rk">${Number(r)}</td><td class="tm">${esc(n)}</td><td class="pt">${Number(b)}</td><td>${Number(p)}</td></tr>`).join('')}</tbody></table></div>`;
+const B1=DATA.scorers_psg_l1||[],B2=DATA.scorers_psg_ucl||[];
+document.getElementById('scorers').innerHTML=(B1.length||B2.length)?`${B1.length?`<h3 class="sth">Ligue 1</h3>${tblB(B1)}`:''}${B2.length?`<h3 class="sth">Ligue des Champions</h3>${tblB(B2)}`:''}<p class="note">Les 5 meilleurs buteurs du PSG dans chaque compétition (ex æquo inclus). « dont pén. » : buts marqués sur penalty. Source : ${esc(DATA.scorers_source||'')} ; un joueur du PSG avec très peu de buts peut ne pas y figurer.</p>`:'<p class="empty">Classement des buteurs indisponible pour le moment.</p>';
 document.getElementById('players').innerHTML=P.length?`<div class="pl">${P.map((x,i)=>`
   <article class="pc ${i===0?'top':''}">
     <span class="rk">${i+1}${i===0?'er':'e'}</span>
@@ -359,7 +359,7 @@ document.querySelectorAll('[data-t]').forEach(b=>b.addEventListener('click',()=>
 
 const show=()=>{const pl=F==='players',tr=F==='trend',tb=F==='table',sc=F==='scorers',mt=!pl&&!tr&&!tb&&!sc;
   $('players').hidden=!pl;$('trend').hidden=!tr;$('table').hidden=!tb;$('scorers').hidden=!sc;$('list').hidden=!mt;$('mnote').hidden=!mt;
-  $('ttl').textContent=pl?'Les joueurs':tr?'Les tendances':tb?'Le classement':sc?'Les meilleurs buteurs':'Les matchs';
+  $('ttl').textContent=pl?'Les joueurs':tr?'Les tendances':tb?'Le classement':sc?'Les buteurs du PSG':'Les matchs';
   document.querySelector('[data-h]').hidden=!mt;
   if(mt)render();if(tr)drawTrend();};
 document.querySelectorAll('.bar .chip').forEach(b=>b.addEventListener('click',()=>{
