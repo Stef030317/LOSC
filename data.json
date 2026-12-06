@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T14:21+01:00",
+ "updated": "2026-12-06T19:24+01:00",
  "sources": "foot-direct.com, page de l'équipe du PSG (mise à jour automatique).",
  "rank": 1,
  "matches": [
@@ -418,6 +418,19 @@
   ],
   [
    3,
+   "Lyon",
+   23,
+   13,
+   7,
+   2,
+   4,
+   19,
+   13,
+   6,
+   "ranking--qualifying"
+  ],
+  [
+   4,
    "Monaco",
    23,
    13,
@@ -427,10 +440,10 @@
    19,
    14,
    5,
-   "ranking--qualifying"
+   "ranking--qualifying--2"
   ],
   [
-   4,
+   5,
    "Lille",
    22,
    13,
@@ -440,10 +453,10 @@
    16,
    11,
    5,
-   "ranking--qualifying--2"
+   "ranking--qualifying--3"
   ],
   [
-   5,
+   6,
    "Marseille",
    21,
    12,
@@ -453,23 +466,23 @@
    26,
    17,
    9,
-   "ranking--qualifying--3"
-  ],
-  [
-   6,
-   "Brest",
-   21,
-   12,
-   6,
-   3,
-   3,
-   20,
-   12,
-   8,
    "ranking--qualifying--4"
   ],
   [
    7,
+   "Brest",
+   21,
+   13,
+   6,
+   3,
+   4,
+   23,
+   16,
+   7,
+   ""
+  ],
+  [
+   8,
    "Nice",
    20,
    12,
@@ -482,20 +495,20 @@
    ""
   ],
   [
-   8,
-   "Lyon",
+   9,
+   "Rennes",
    20,
-   12,
+   13,
    6,
    2,
-   4,
-   17,
-   12,
    5,
+   28,
+   28,
+   0,
    ""
   ],
   [
-   9,
+   10,
    "Lorient",
    19,
    13,
@@ -508,7 +521,7 @@
    ""
   ],
   [
-   10,
+   11,
    "Lens",
    17,
    13,
@@ -521,7 +534,7 @@
    ""
   ],
   [
-   11,
+   12,
    "Toulouse",
    17,
    13,
@@ -531,19 +544,6 @@
    19,
    19,
    0,
-   ""
-  ],
-  [
-   12,
-   "Rennes",
-   17,
-   12,
-   5,
-   2,
-   5,
-   24,
-   25,
-   -1,
    ""
   ],
   [
@@ -589,13 +589,13 @@
    16,
    "Troyes",
    11,
-   12,
+   13,
    3,
    2,
-   7,
-   11,
-   22,
-   -11,
+   8,
+   12,
+   24,
+   -12,
    "ranking--relegation_playoff"
   ],
   [
@@ -1158,5 +1158,87 @@
   "ranking--qualifying": "8e de Finale",
   "ranking--qualifying--2": "Play-off"
  },
- "standings_ucl_source": "foot-direct.com, classement de la phase de ligue de la Ligue des Champions"
+ "standings_ucl_source": "foot-direct.com, classement de la phase de ligue de la Ligue des Champions",
+ "scorers_l1": [
+  [
+   1,
+   "E. Lepaul",
+   "Stade Rennais FC",
+   11,
+   5
+  ],
+  [
+   2,
+   "L. Sinayoko",
+   "Paris FC",
+   9,
+   3
+  ],
+  [
+   2,
+   "E. Wahi",
+   "OGC Nice",
+   9,
+   2
+  ],
+  [
+   2,
+   "A. Gouiri",
+   "",
+   9,
+   1
+  ],
+  [
+   5,
+   "C. Archer",
+   "AJ Auxerre",
+   7,
+   0
+  ]
+ ],
+ "scorers_ucl": [
+  [
+   1,
+   "T. Douvikas",
+   "Como",
+   6,
+   0
+  ],
+  [
+   1,
+   "L. Suárez",
+   "Sporting Clube de Portugal",
+   6,
+   3
+  ],
+  [
+   1,
+   "K. Mbappé",
+   "Real Madrid CF",
+   6,
+   0
+  ],
+  [
+   4,
+   "N. Tresoldi",
+   "Club Bruges",
+   5,
+   2
+  ],
+  [
+   4,
+   "D. Malen",
+   "",
+   5,
+   3
+  ],
+  [
+   4,
+   "E. Haaland",
+   "Manchester City FC",
+   5,
+   0
+  ]
+ ],
+ "scorers_source": "foot-direct.com, classements des buteurs"
 }
