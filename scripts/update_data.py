@@ -312,38 +312,45 @@ def maj_classement_ucl(data: dict) -> str:
     return f"classement de Ligue des Champions lu ({len(lignes)} équipes)"
 
 
-# ---------------------------------------------------------------- meilleurs buteurs (Ligue 1 et Ligue des Champions)
+# ---------------------------------------------------------------- meilleurs buteurs du PSG (Ligue 1 et Ligue des Champions)
 BUTEURS = {
-    "scorers_l1": "https://www.foot-direct.com/france/ligue-1/classement-buteurs",
-    "scorers_ucl": "https://www.foot-direct.com/europe/ligue-des-champions-uefa/classement-buteurs",
+    "scorers_psg_l1": "https://www.foot-direct.com/france/ligue-1/classement-buteurs",
+    "scorers_psg_ucl": "https://www.foot-direct.com/europe/ligue-des-champions-uefa/classement-buteurs",
 }
-TOP_BUTEURS = 5  # les 5 premiers (ex æquo inclus)
+TOP_BUTEURS = 5  # les 5 premiers buteurs du PSG (ex æquo inclus)
 
 
 def lire_buteurs(url: str) -> list:
-    """Classement des buteurs : [rang, joueur, club, buts, buts sur penalty]."""
+    """Buteurs du PSG présents dans le classement des buteurs d'une compétition :
+    [rang au sein du PSG, joueur, club, buts, buts sur penalty]."""
     page = telecharger(url)
     debut = page.find("<tbody", page.find("<table"))
     fin = page.find("</tbody>", debut)
     if debut < 0 or fin < 0:
         raise RuntimeError("tableau des buteurs introuvable (la page a peut-être changé).")
-    lignes, rang = [], 0
-    for n, contenu in enumerate(re.findall(r"<tr[^>]*>(.*?)</tr>", page[debut:fin], re.S), start=1):
+    joueurs = []
+    for contenu in re.findall(r"<tr[^>]*>(.*?)</tr>", page[debut:fin], re.S):
         cases = re.findall(r"<td[^>]*>(.*?)</td>", contenu, re.S)
         if len(cases) < 4:
             continue
-        r = nettoie(cases[0])
-        rang = int(r) if r.isdigit() else (rang or n)  # « - » = ex æquo avec la ligne du dessus
-        if rang > TOP_BUTEURS:
-            break
         club = re.search(r'alt="([^"]*)"', cases[1])
+        club = htmllib.unescape(club.group(1)) if club else ""
+        if joli_nom(club) != US:  # on ne garde que les joueurs du PSG
+            continue
         try:
             buts, penalties = int(nettoie(cases[2])), int(nettoie(cases[3]))
         except ValueError:
             continue
-        lignes.append([rang, nettoie(cases[1]), htmllib.unescape(club.group(1)) if club else "", buts, penalties])
-    if not lignes:
-        raise RuntimeError("aucun buteur lu.")
+        joueurs.append([nettoie(cases[1]), club, buts, penalties])
+    if not joueurs:
+        raise RuntimeError("aucun joueur du PSG dans le classement des buteurs.")
+    joueurs.sort(key=lambda j: -j[2])
+    lignes = []
+    for i, (nom, club, buts, penalties) in enumerate(joueurs):
+        rang = lignes[-1][0] if lignes and buts == lignes[-1][3] else i + 1
+        if rang > TOP_BUTEURS:
+            break
+        lignes.append([rang, nom, club, buts, penalties])
     return lignes
 
 
@@ -352,15 +359,17 @@ def maj_buteurs(data: dict) -> str:
     for cle, url in BUTEURS.items():
         data[cle] = lire_buteurs(url)
         lus.append(str(len(data[cle])))
-    data["scorers_source"] = "foot-direct.com, classements des buteurs"
-    return f"meilleurs buteurs lus ({' + '.join(lus)} joueurs)"
+    for ancienne in ("scorers_l1", "scorers_ucl"):  # anciennes clés (tous clubs confondus)
+        data.pop(ancienne, None)
+    data["scorers_source"] = "classements des buteurs de foot-direct.com (40 premiers buteurs de chaque compétition)"
+    return f"meilleurs buteurs du PSG lus ({' + '.join(lus)} joueurs)"
 
 
 # ---------------------------------------------------------------- programme
 def main() -> int:
     data = charger()
     cles = ("matches", "rank", "standings", "standings_zones", "standings_ucl", "standings_ucl_zones",
-            "scorers_l1", "scorers_ucl", "fd_comp")
+            "scorers_psg_l1", "scorers_psg_ucl", "fd_comp")
     avant = json.dumps({k: data.get(k) for k in cles}, ensure_ascii=False)
     # les classements sont lus à chaque fois, indépendamment des matchs
     for nom, fonction in (("Ligue 1", maj_classement), ("Ligue des Champions", maj_classement_ucl),
