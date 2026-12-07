@@ -1,4 +1,4 @@
-name: Mise à jour PSG
+name: Mise à jour LOSC
 
 on:
   schedule:
@@ -14,7 +14,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: maj-psg
+  group: maj-losc
   cancel-in-progress: false
 
 jobs:
