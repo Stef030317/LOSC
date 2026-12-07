@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Paris Saint-Germain – Calendrier</title>
+<title>LOSC Lille – Calendrier</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: fier, sportif, clair – un programme de match de club
-   IDEA: le billet de match + le tableau d'affichage du stade Montbauron
-   PICTURE: le prochain match en grand billet bleu, avec compte à rebours
-   COLOUR and TYPE: bleu roi Versailles, blanc, or des grilles du château ; Barlow Condensed + Barlow
+   IDEA: le billet de match + le tableau d'affichage de la Decathlon Arena
+   PICTURE: le prochain match en grand billet rouge, avec compte à rebours
+   COLOUR and TYPE: rouge et bleu marine du LOSC, blanc, or ; Barlow Condensed + Barlow
    LAYOUT: bandeau bleu pleine largeur, billet, filtres, liste à dates suspendues, résultats */
 :root{color-scheme:light dark;
---blue:#004170;--deep:#00284a;--gold:#d4a53a;
+--blue:#c8102e;--deep:#1b2552;--gold:#d4a53a;
 --bg:light-dark(#ffffff,#071433);--card:light-dark(#f2f5fb,#0d1f4a);
 --ink:light-dark(#0b1630,#eef2fb);--mute:light-dark(#56607a,#a9b4cf);--line:light-dark(#dfe5f1,#1d3266);
 --win:#1f9d55;--draw:#8a93a8;--loss:#d33a3a}
@@ -69,8 +69,8 @@ header p{margin:6px 0 0;color:#cfdaf5}
 .m{display:flex;flex-direction:column;gap:3px}
 .m .t{font:600 19px/1.2 "Barlow Condensed";font-weight:800}
 .m .t .us{color:var(--blue)}
-:root[data-theme=dark] .m .t .us{color:#8fb1ff}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .m .t .us{color:#8fb1ff}}
+:root[data-theme=dark] .m .t .us{color:#ff9a9a}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .m .t .us{color:#ff9a9a}}
 .m .c{font-size:14px;color:var(--mute)}
 .tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:6px;background:var(--card);margin-right:6px}
 .tag.cup{background:var(--gold);color:#3a2a00}
@@ -96,7 +96,7 @@ header p{margin:6px 0 0;color:#cfdaf5}
 .pc dl>div{display:flex;flex-direction:column}
 .meter{height:8px;border-radius:99px;background:var(--line);overflow:hidden;display:flex}
 .pc.top .meter{background:rgba(255,255,255,.2)}
-.meter i{display:block;height:100%}.meter .g{background:var(--gold)}.meter .a{background:#6f95e8}
+.meter i{display:block;height:100%}.meter .g{background:var(--gold)}.meter .a{background:#7d8fd6}
 .pc .sum{font-size:14px;margin-top:8px}
 .tf{display:flex;gap:8px;flex-wrap:wrap}
 .lead{font-size:clamp(19px,2.4vw,24px);font-weight:600;line-height:1.3;margin:18px 0;max-width:46em}
@@ -112,8 +112,8 @@ header p{margin:6px 0 0;color:#cfdaf5}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .dot{width:12px;height:12px;border-radius:50%;display:inline-block}
 .ln{width:22px;height:3px;border-radius:2px;background:var(--blue);display:inline-block}
-:root[data-theme=dark] .ln{background:#8fb1ff}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .ln{background:#8fb1ff}}
+:root[data-theme=dark] .ln{background:#ff9a9a}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .ln{background:#ff9a9a}}
 .splits{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
 .sp{background:var(--card);border-radius:14px;padding:14px 16px;border:1px solid var(--line)}
 .sp h4{margin:0 0 8px;font:800 18px "Barlow Condensed"}
@@ -154,10 +154,10 @@ footer a{color:#fff}
   <svg class="stripes" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 100 100"><defs><pattern id="p" width="12" height="100" patternUnits="userSpaceOnUse"><rect width="6" height="100" fill="#fff"/></pattern></defs><rect width="100" height="100" fill="url(#p)"/></svg>
   <div class="wrap" style="position:relative">
     <div class="club">
-      <svg class="badge" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 3 58 12v20c0 15-11 25-26 29C17 57 6 47 6 32V12Z" fill="#fff"/><path d="M32 8 53 15v17c0 12-9 20-21 24-12-4-21-12-21-24V15Z" fill="#004170"/><path d="M32 8v48c12-4 21-12 21-24V15Z" fill="#00284a"/><text x="32" y="40" text-anchor="middle" font-family="Barlow Condensed,Impact,sans-serif" font-weight="800" font-size="17" fill="#d4a53a">PSG</text></svg>
+      <svg class="badge" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 3 58 12v20c0 15-11 25-26 29C17 57 6 47 6 32V12Z" fill="#fff"/><path d="M32 8 53 15v17c0 12-9 20-21 24-12-4-21-12-21-24V15Z" fill="#c8102e"/><path d="M32 8v48c12-4 21-12 21-24V15Z" fill="#1b2552"/><text x="32" y="40" text-anchor="middle" font-family="Barlow Condensed,Impact,sans-serif" font-weight="800" font-size="15" fill="#d4a53a">LOSC</text></svg>
       <div>
-        <h1>Paris Saint-Germain</h1>
-        <p>Équipe première · Ligue 1 · Ligue des Champions · Coupe de France · Saison 2026-2027 · Parc des Princes</p>
+        <h1>LOSC Lille</h1>
+        <p>Équipe première · Ligue 1 · Ligue des Champions · Coupe de France · Saison 2026-2027 · Decathlon Arena</p>
       </div>
     </div>
     <div class="stats" id="stats"></div>
@@ -202,13 +202,13 @@ footer a{color:#fff}
 
 <footer class="band"><div class="wrap">
   Sources : <span id="src"></span>
-  · <a href="https://www.psg.fr/">Site officiel du PSG</a>
+  · <a href="https://www.losc.fr/">Site officiel du LOSC</a>
   · Page non officielle, réalisée par un supporter.
 </div></footer>
 
 <script>
 {
-const US='PSG';
+const US='LOSC';
 fetch('data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(start).catch(()=>{
   document.getElementById('list').innerHTML='<p class="empty">Les données n’ont pas pu être chargées. Rechargez la page.</p>'});
 function start(DATA){
@@ -224,7 +224,7 @@ const M=DATA.matches.map(([d,h,a,b,s,c])=>{
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fD=(d,o)=>d.toLocaleDateString('fr-FR',{timeZone:'Europe/Paris',...o});
 const hh=h=>h.replace(':','h');
-const team=t=>t===US?`<span class="us">PSG</span>`:esc(t);
+const team=t=>t===US?`<span class="us">LOSC</span>`:esc(t);
 
 // stats Ligue 3
 const L3=M.filter(m=>m.s&&m.c.startsWith('Ligue 1'));
@@ -243,8 +243,8 @@ if(nx){
   document.getElementById('next').innerHTML=`
   <div class="tk-main">
     <div class="tk-lab">Prochain match · ${esc(nx.c)}</div>
-    <div class="teams"><div class="team ${nx.a===US?'us':''}">${nx.a===US?'PSG':esc(nx.a)}</div><div class="vs">VS</div><div class="team r ${nx.b===US?'us':''}">${nx.b===US?'PSG':esc(nx.b)}</div></div>
-    <div class="tk-info"><span>${fD(nx.date,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</span><span>${hh(nx.h)}*</span><span>${nx.home?'À domicile · Parc des Princes':'À l’extérieur'}</span></div>
+    <div class="teams"><div class="team ${nx.a===US?'us':''}">${nx.a===US?'LOSC':esc(nx.a)}</div><div class="vs">VS</div><div class="team r ${nx.b===US?'us':''}">${nx.b===US?'LOSC':esc(nx.b)}</div></div>
+    <div class="tk-info"><span>${fD(nx.date,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</span><span>${hh(nx.h)}*</span><span>${nx.home?'À domicile · Decathlon Arena':'À l’extérieur'}</span></div>
   </div>
   <div class="tk-stub"><div class="cd">${days===0?'Auj.':'J-'+days}</div><small>${days===0?'C’est jour de match':days===1?'C’est demain':'avant le coup d’envoi'}</small></div>`;
 }
@@ -271,7 +271,7 @@ const render=()=>{
 // joueurs : [nom, poste, numéro, matchs, buts, passes]
 const P=(DATA.players||[]).map(([n,p,num,mj,b,a])=>({n,p,num,mj,b,a,c:b+a}));
 const maxC=Math.max(1,...P.map(x=>x.c));
-const jersey=(num,top)=>`<svg class="jer" viewBox="0 0 64 64" aria-hidden="true"><path d="M20 6h24l14 9-6 12-6-3v34H18V24l-6 3-6-12z" fill="${top?'#fff':'#004170'}"/><path d="M26 6c1 4 3 6 6 6s5-2 6-6" fill="none" stroke="#d4a53a" stroke-width="2.5"/><text x="32" y="44" text-anchor="middle" font-family="Barlow Condensed,Impact,sans-serif" font-weight="800" font-size="20" fill="${top?'#004170':'#fff'}">${Number(num)||''}</text></svg>`;
+const jersey=(num,top)=>`<svg class="jer" viewBox="0 0 64 64" aria-hidden="true"><path d="M20 6h24l14 9-6 12-6-3v34H18V24l-6 3-6-12z" fill="${top?'#fff':'#c8102e'}"/><path d="M26 6c1 4 3 6 6 6s5-2 6-6" fill="none" stroke="#d4a53a" stroke-width="2.5"/><text x="32" y="44" text-anchor="middle" font-family="Barlow Condensed,Impact,sans-serif" font-weight="800" font-size="20" fill="${top?'#c8102e':'#fff'}">${Number(num)||''}</text></svg>`;
 // classement : [rang, équipe, Pts, J, G, N, D, BP, BC, Diff, zone]
 const S=(DATA.standings||[]);
 document.getElementById('table').innerHTML=S.length?`<div class="stw"><table class="st"><thead><tr><th>#</th><th class="tm">Équipe</th><th>Pts</th><th>J</th><th>G</th><th>N</th><th>D</th><th class="xs">BP</th><th class="xs">BC</th><th>Diff</th></tr></thead><tbody>${S.map(([r,tm,p,j,g,n,d,bp,bc,df,z])=>`<tr class="${z?'z-'+z:''}${tm===US?' me':''}"><td class="rk">${Number(r)}</td><td class="tm">${esc(tm)}</td><td class="pt">${Number(p)}</td><td>${Number(j)}</td><td>${Number(g)}</td><td>${Number(n)}</td><td>${Number(d)}</td><td class="xs">${Number(bp)}</td><td class="xs">${Number(bc)}</td><td>${df>0?'+'+df:Number(df)}</td></tr>`).join('')}</tbody></table></div>
@@ -287,10 +287,10 @@ if(SU.length){
 <div class="legend">${Object.entries(DATA.standings_ucl_zones||{}).map(([k,lab])=>`<span><i class="zb z-${esc(k)}"></i>${esc(lab)}</span>`).join('')}<span><i class="zb"></i>Éliminé</span></div>
 <p class="note">Source du classement : ${esc(DATA.standings_ucl_source||'')}.</p>`);
 }
-// meilleurs buteurs du PSG : [rang, joueur, club, buts, buts sur penalty]
+// meilleurs buteurs du LOSC : [rang, joueur, club, buts, buts sur penalty]
 const tblB=R=>`<div class="stw"><table class="st"><thead><tr><th>#</th><th class="tm">Joueur</th><th>Buts</th><th>dont pén.</th></tr></thead><tbody>${R.map(([r,n,c,b,p])=>`<tr><td class="rk">${Number(r)}</td><td class="tm">${esc(n)}</td><td class="pt">${Number(b)}</td><td>${Number(p)}</td></tr>`).join('')}</tbody></table></div>`;
-const B1=DATA.scorers_psg_l1||[],B2=DATA.scorers_psg_ucl||[];
-document.getElementById('scorers').innerHTML=(B1.length||B2.length)?`${B1.length?`<h3 class="sth">Ligue 1</h3>${tblB(B1)}`:''}${B2.length?`<h3 class="sth">Ligue des Champions</h3>${tblB(B2)}`:''}<p class="note">Les 5 meilleurs buteurs du PSG dans chaque compétition (ex æquo inclus). « dont pén. » : buts marqués sur penalty. Source : ${esc(DATA.scorers_source||'')} ; un joueur du PSG avec très peu de buts peut ne pas y figurer.</p>`:'<p class="empty">Classement des buteurs indisponible pour le moment.</p>';
+const B1=DATA.scorers_losc_l1||[],B2=DATA.scorers_losc_ucl||[];
+document.getElementById('scorers').innerHTML=(B1.length||B2.length)?`${B1.length?`<h3 class="sth">Ligue 1</h3>${tblB(B1)}`:''}${B2.length?`<h3 class="sth">Ligue des Champions</h3>${tblB(B2)}`:''}<p class="note">Les 5 meilleurs buteurs du LOSC dans chaque compétition (ex æquo inclus). « dont pén. » : buts marqués sur penalty. Source : ${esc(DATA.scorers_source||'')} ; un joueur du LOSC avec très peu de buts peut ne pas y figurer.</p>`:'<p class="empty">Classement des buteurs indisponible pour le moment.</p>';
 document.getElementById('players').innerHTML=P.length?`<div class="pl">${P.map((x,i)=>`
   <article class="pc ${i===0?'top':''}">
     <span class="rk">${i+1}${i===0?'er':'e'}</span>
@@ -339,7 +339,7 @@ const plot=()=>{
   const avg=L.map((m,i)=>{const s=L.slice(Math.max(0,i-4),i+1);return s.reduce((a,b)=>a+pts(b),0)/s.length});
   const css=getComputedStyle(document.documentElement),ink=css.getPropertyValue('--mute'),line=css.getPropertyValue('--line');
   const dark=matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.dataset.theme!=='light'||document.documentElement.dataset.theme==='dark';
-  const blue=dark?'#8fb1ff':'#004170',col={V:'#1f9d55',N:'#8a93a8',D:'#d33a3a'},bg=css.getPropertyValue('--bg');
+  const blue=dark?'#ff9a9a':'#c8102e',col={V:'#1f9d55',N:'#8a93a8',D:'#d33a3a'},bg=css.getPropertyValue('--bg');
   let g=[0,1,2,3].map(p=>`<line x1="${pad.l}" x2="${W-pad.r}" y1="${y(p)}" y2="${y(p)}" stroke="${line}" stroke-width="1"/><text x="${pad.l-8}" y="${y(p)+4}" text-anchor="end" font-size="12" fill="${ink}">${p}</text>`).join('');
   // repères de mois
   let lastMo='';const step=W<520?2:1;let k=0;
@@ -350,7 +350,7 @@ const plot=()=>{
   g+=L.map((m,i)=>`<rect data-i="${i}" x="${x(i)-Math.max(8,iw/n/2)}" y="${pad.t}" width="${Math.max(16,iw/n)}" height="${ih}" fill="transparent"/>`).join('');
   svg.innerHTML=g;
   svg.onpointermove=e=>{const r=e.target.closest('rect[data-i]');if(!r){tip.hidden=true;return}const i=+r.dataset.i,m=L[i];
-    tip.innerHTML=`<b>${esc(short(m))}</b> · ${esc(m.c)}<br>${m.a===US?'PSG':esc(m.a)} ${esc(m.s)} ${m.b===US?'PSG':esc(m.b)}<br>Moyenne 5 matchs : ${avg[i].toFixed(1).replace('.',',')} pt`;
+    tip.innerHTML=`<b>${esc(short(m))}</b> · ${esc(m.c)}<br>${m.a===US?'LOSC':esc(m.a)} ${esc(m.s)} ${m.b===US?'LOSC':esc(m.b)}<br>Moyenne 5 matchs : ${avg[i].toFixed(1).replace('.',',')} pt`;
     tip.style.left=Math.min(Math.max(x(i),90),W-90)+'px';tip.style.top=y(pts(m))+'px';tip.hidden=false};
   svg.onpointerleave=()=>{tip.hidden=true};
 };
@@ -359,7 +359,7 @@ document.querySelectorAll('[data-t]').forEach(b=>b.addEventListener('click',()=>
 
 const show=()=>{const pl=F==='players',tr=F==='trend',tb=F==='table',sc=F==='scorers',mt=!pl&&!tr&&!tb&&!sc;
   $('players').hidden=!pl;$('trend').hidden=!tr;$('table').hidden=!tb;$('scorers').hidden=!sc;$('list').hidden=!mt;$('mnote').hidden=!mt;
-  $('ttl').textContent=pl?'Les joueurs':tr?'Les tendances':tb?'Le classement':sc?'Les buteurs du PSG':'Les matchs';
+  $('ttl').textContent=pl?'Les joueurs':tr?'Les tendances':tb?'Le classement':sc?'Les buteurs du LOSC':'Les matchs';
   document.querySelector('[data-h]').hidden=!mt;
   if(mt)render();if(tr)drawTrend();};
 document.querySelectorAll('.bar .chip').forEach(b=>b.addEventListener('click',()=>{
