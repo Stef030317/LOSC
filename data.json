@@ -1,8 +1,393 @@
 {
- "updated": "2026-12-07T00:12+01:00",
- "sources": "En attente de la première mise à jour automatique.",
+ "updated": "2026-12-07T17:10+01:00",
+ "sources": "foot-direct.com, page de l'équipe du LOSC (mise à jour automatique).",
  "rank": 6,
- "matches": [],
+ "matches": [
+  [
+   "2026-07-18",
+   "",
+   "LOSC",
+   "RAAL La Louvière",
+   "3-0",
+   "Autre"
+  ],
+  [
+   "2026-07-25",
+   "",
+   "Union Saint-Gilloise",
+   "LOSC",
+   "2-1",
+   "Autre"
+  ],
+  [
+   "2026-08-01",
+   "",
+   "OH Louvain",
+   "LOSC",
+   "3-6",
+   "Autre"
+  ],
+  [
+   "2026-08-08",
+   "15:00",
+   "Hambourg SV",
+   "LOSC",
+   "",
+   "Autre"
+  ],
+  [
+   "2026-08-15",
+   "",
+   "Everton",
+   "LOSC",
+   "1-1",
+   "Autre"
+  ],
+  [
+   "2026-08-23",
+   "",
+   "Angers",
+   "LOSC",
+   "0-2",
+   "Ligue 1"
+  ],
+  [
+   "2026-08-28",
+   "",
+   "LOSC",
+   "PSG",
+   "2-2",
+   "Ligue 1"
+  ],
+  [
+   "2026-09-03",
+   "",
+   "Toulouse",
+   "LOSC",
+   "0-1",
+   "Ligue 1"
+  ],
+  [
+   "2026-09-08",
+   "",
+   "LOSC",
+   "Real Bétis",
+   "2-3",
+   "Autre"
+  ],
+  [
+   "2026-09-13",
+   "",
+   "LOSC",
+   "Troyes",
+   "2-0",
+   "Ligue 1"
+  ],
+  [
+   "2026-09-20",
+   "",
+   "OGC Nice",
+   "LOSC",
+   "2-1",
+   "Ligue 1"
+  ],
+  [
+   "2026-10-10",
+   "",
+   "LOSC",
+   "Le Havre",
+   "1-0",
+   "Ligue 1"
+  ],
+  [
+   "2026-10-13",
+   "",
+   "Arsenal FC",
+   "LOSC",
+   "3-0",
+   "Autre"
+  ],
+  [
+   "2026-10-17",
+   "",
+   "LOSC",
+   "Brest",
+   "1-1",
+   "Ligue 1"
+  ],
+  [
+   "2026-10-21",
+   "",
+   "LOSC",
+   "Galatasaray SK",
+   "2-4",
+   "Autre"
+  ],
+  [
+   "2026-10-25",
+   "",
+   "Monaco",
+   "LOSC",
+   "1-1",
+   "Ligue 1"
+  ],
+  [
+   "2026-10-30",
+   "",
+   "LOSC",
+   "Lens",
+   "1-0",
+   "Ligue 1"
+  ],
+  [
+   "2026-11-03",
+   "",
+   "Bodø / Glimt",
+   "LOSC",
+   "0-0",
+   "Ligue des Champions · J4"
+  ],
+  [
+   "2026-11-08",
+   "",
+   "Stade Rennais FC",
+   "LOSC",
+   "1-2",
+   "Ligue 1"
+  ],
+  [
+   "2026-11-21",
+   "",
+   "LOSC",
+   "Lyon",
+   "0-1",
+   "Ligue 1"
+  ],
+  [
+   "2026-11-25",
+   "",
+   "LOSC",
+   "Bayern Munich",
+   "2-1",
+   "Ligue des Champions · J5"
+  ],
+  [
+   "2026-11-28",
+   "",
+   "Le Mans FC",
+   "LOSC",
+   "2-1",
+   "Ligue 1"
+  ],
+  [
+   "2026-12-05",
+   "",
+   "LOSC",
+   "AJ Auxerre",
+   "1-1",
+   "Ligue 1"
+  ],
+  [
+   "2026-12-09",
+   "21:00",
+   "VfB Stuttgart 1893",
+   "LOSC",
+   "",
+   "Ligue des Champions · J6"
+  ],
+  [
+   "2026-12-13",
+   "15:00",
+   "Lorient",
+   "LOSC",
+   "",
+   "Ligue 1"
+  ],
+  [
+   "2026-12-20",
+   "14:45",
+   "Valenciennes",
+   "LOSC",
+   "",
+   "Coupe de France · 32èmes de finale"
+  ],
+  [
+   "2027-01-03",
+   "17:15",
+   "LOSC",
+   "Strasbourg",
+   "",
+   "Ligue 1"
+  ],
+  [
+   "2027-01-15",
+   "20:45",
+   "Marseille",
+   "LOSC",
+   "",
+   "Ligue 1"
+  ],
+  [
+   "2027-01-19",
+   "21:00",
+   "LOSC",
+   "Slovan Bratislava",
+   "",
+   "Ligue des Champions · J7"
+  ],
+  [
+   "2027-01-23",
+   "17:15",
+   "LOSC",
+   "Paris FC",
+   "",
+   "Ligue 1"
+  ],
+  [
+   "2027-01-27",
+   "21:00",
+   "AS Rome",
+   "LOSC",
+   "",
+   "Autre"
+  ],
+  [
+   "2027-01-31",
+   "20:45",
+   "Lyon",
+   "LOSC",
+   "",
+   "Ligue 1"
+  ],
+  [
+   "2027-02-06",
+   "20:00",
+   "Troyes",
+   "LOSC",
+   "",
+   "Ligue 1"
+  ],
+  [
+   "2027-02-13",
+   "20:00",
+   "LOSC",
+   "OGC Nice",
+   "",
+   "Ligue 1"
+  ],
+  [
+   "2027-02-20",
+   "20:00",
+   "LOSC",
+   "Lorient",
+   "",
+   "Ligue 1"
+  ],
+  [
+   "2027-02-27",
+   "20:00",
+   "AJ Auxerre",
+   "LOSC",
+   "",
+   "Ligue 1"
+  ],
+  [
+   "2027-03-06",
+   "20:00",
+   "LOSC",
+   "Marseille",
+   "",
+   "Ligue 1"
+  ],
+  [
+   "2027-03-13",
+   "20:00",
+   "Brest",
+   "LOSC",
+   "",
+   "Ligue 1"
+  ],
+  [
+   "2027-03-20",
+   "20:00",
+   "Lens",
+   "LOSC",
+   "",
+   "Ligue 1"
+  ],
+  [
+   "2027-04-03",
+   "21:00",
+   "LOSC",
+   "Stade Rennais FC",
+   "",
+   "Autre"
+  ],
+  [
+   "2027-04-10",
+   "21:00",
+   "LOSC",
+   "Toulouse",
+   "",
+   "Ligue 1"
+  ],
+  [
+   "2027-04-17",
+   "21:00",
+   "PSG",
+   "LOSC",
+   "",
+   "Ligue 1"
+  ],
+  [
+   "2027-04-24",
+   "21:00",
+   "LOSC",
+   "Monaco",
+   "",
+   "Ligue 1"
+  ],
+  [
+   "2027-05-01",
+   "21:00",
+   "Strasbourg",
+   "LOSC",
+   "",
+   "Ligue 1"
+  ],
+  [
+   "2027-05-08",
+   "21:00",
+   "Paris FC",
+   "LOSC",
+   "",
+   "Ligue 1"
+  ],
+  [
+   "2027-05-16",
+   "21:00",
+   "LOSC",
+   "Angers",
+   "",
+   "Ligue 1"
+  ],
+  [
+   "2027-05-22",
+   "21:00",
+   "Le Havre",
+   "LOSC",
+   "",
+   "Ligue 1"
+  ],
+  [
+   "2027-05-29",
+   "21:00",
+   "LOSC",
+   "Le Mans FC",
+   "",
+   "Ligue 1"
+  ]
+ ],
  "players": [],
  "standings": [
   [
@@ -725,7 +1110,46 @@
  },
  "standings_ucl_source": "foot-direct.com, classement de la phase de ligue de la Ligue des Champions",
  "scorers_source": "classements des buteurs de foot-direct.com (40 premiers buteurs de chaque compétition)",
- "scorers_losc_l1": [],
- "scorers_losc_ucl": [],
- "fd_comp": {}
+ "scorers_losc_l1": [
+  [
+   1,
+   "A. Ueda",
+   "Lille",
+   4,
+   1
+  ],
+  [
+   2,
+   "O. Giroud",
+   "Lille",
+   3,
+   1
+  ]
+ ],
+ "scorers_losc_ucl": [
+  [
+   1,
+   "A. Ueda",
+   "Lille",
+   2,
+   0
+  ]
+ ],
+ "fd_comp": {
+  "6360552785504450657": "Ligue des Champions · J6",
+  "7347789261007961235": "Ligue 1",
+  "8874692652221719009": "Ligue 1",
+  "4806565609327185802": "Ligue 1",
+  "6571479169900432702": "Ligue des Champions · J5",
+  "5913447465326795491": "Coupe de France · 32èmes de finale",
+  "87372687997641900": "Ligue 1",
+  "721268036666962969": "Ligue 1",
+  "929329900113486259": "Ligue 1",
+  "2841888734085535765": "Ligue des Champions · J4",
+  "6299790875035734310": "Ligue 1",
+  "5290718682078739060": "Ligue 1",
+  "3571155886549627100": "Ligue des Champions · J7",
+  "2037716424866736826": "Ligue 1",
+  "3196022245507798180": "Ligue 1"
+ }
 }
