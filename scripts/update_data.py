@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Met à jour data.json (calendrier, scores, classement) du Paris Saint-Germain.
+Met à jour data.json (calendrier, scores, classement) du LOSC Lille.
 Compétitions suivies : Ligue 1, Ligue des Champions, Coupe de France
 (et Trophée des Champions / matchs amicaux s'ils apparaissent).
 
@@ -40,15 +40,15 @@ DATA_FILE = ROOT / "data.json"
 TZ = ZoneInfo("Europe/Paris")
 SAISON = int(os.environ.get("SAISON", "2026"))  # 2026 = saison 2026-2027
 
-US = "PSG"  # nom utilisé dans data.json et sur la page pour le club
+US = "LOSC"  # nom utilisé dans data.json et sur la page pour le club
 MIN_MATCHS = 10  # en dessous, on considère que la lecture a échoué
 MAX_PAGES_MATCH = 15  # pages de match lues au plus par exécution (le site limite les requêtes)
 
-FOOTDIRECT_URL = os.environ.get("FOOTDIRECT_URL", "https://www.foot-direct.com/equipe/psg")
+FOOTDIRECT_URL = os.environ.get("FOOTDIRECT_URL", "https://www.foot-direct.com/equipe/losc")
 FOOTDIRECT_BASE = "https://www.foot-direct.com"
 CLASSEMENT_URL = os.environ.get("CLASSEMENT_URL", "https://www.foot-direct.com/france/ligue-1/classement")
 ENTETES = {
-    "User-Agent": "Mozilla/5.0 (mise a jour automatique page supporter PSG)",
+    "User-Agent": "Mozilla/5.0 (mise a jour automatique page supporter LOSC)",
     "Accept-Language": "fr-FR,fr;q=0.9",
 }
 
@@ -65,8 +65,10 @@ def nettoie(s: str) -> str:
 def joli_nom(brut: str) -> str:
     nom = nettoie(brut)
     cle = sans_accents(nom).upper()
-    if "PARIS SAINT" in cle or cle in {"PSG", "PARIS SG", "PARIS S-G"}:
+    if cle in {"LILLE", "LOSC", "LOSC LILLE", "LILLE OSC", "LILLE OLYMPIQUE SPORTING CLUB"}:
         return US
+    if "PARIS SAINT" in cle or cle in {"PSG", "PARIS SG", "PARIS S-G"}:
+        return "PSG"
     return nom
 
 
@@ -213,7 +215,7 @@ def maj_footdirect(data: dict) -> str:
     # on ne garde dans le cache que les matchs encore présents
     data["fd_comp"] = {k: v for k, v in cache.items() if k in matchs}
     data["matches"] = nouveaux
-    data["sources"] = "foot-direct.com, page de l'équipe du PSG (mise à jour automatique)."
+    data["sources"] = "foot-direct.com, page de l'équipe du LOSC (mise à jour automatique)."
     joues = sum(1 for m in nouveaux if m[4])
     return f"{len(nouveaux)} matchs lus sur foot-direct.com ({joues} joués), {lus} compétition(s) lue(s)"
 
@@ -221,7 +223,7 @@ def maj_footdirect(data: dict) -> str:
 # ---------------------------------------------------------------- source 2 : TheSportsDB (complément)
 TSDB_KEY = os.environ.get("THESPORTSDB_KEY", "").strip() or "123"
 TSDB = f"https://www.thesportsdb.com/api/v1/json/{TSDB_KEY}"
-NOMS_TSDB = {US: "Paris SG"}  # noms affichés -> noms TheSportsDB, quand ils diffèrent
+NOMS_TSDB = {US: "Lille", "PSG": "Paris SG"}  # noms affichés -> noms TheSportsDB, quand ils diffèrent
 
 
 def tsdb(chemin: str, **params):
@@ -312,17 +314,17 @@ def maj_classement_ucl(data: dict) -> str:
     return f"classement de Ligue des Champions lu ({len(lignes)} équipes)"
 
 
-# ---------------------------------------------------------------- meilleurs buteurs du PSG (Ligue 1 et Ligue des Champions)
+# ---------------------------------------------------------------- meilleurs buteurs du LOSC (Ligue 1 et Ligue des Champions)
 BUTEURS = {
-    "scorers_psg_l1": "https://www.foot-direct.com/france/ligue-1/classement-buteurs",
-    "scorers_psg_ucl": "https://www.foot-direct.com/europe/ligue-des-champions-uefa/classement-buteurs",
+    "scorers_losc_l1": "https://www.foot-direct.com/france/ligue-1/classement-buteurs",
+    "scorers_losc_ucl": "https://www.foot-direct.com/europe/ligue-des-champions-uefa/classement-buteurs",
 }
-TOP_BUTEURS = 5  # les 5 premiers buteurs du PSG (ex æquo inclus)
+TOP_BUTEURS = 5  # les 5 premiers buteurs du LOSC (ex æquo inclus)
 
 
 def lire_buteurs(url: str) -> list:
-    """Buteurs du PSG présents dans le classement des buteurs d'une compétition :
-    [rang au sein du PSG, joueur, club, buts, buts sur penalty]."""
+    """Buteurs du LOSC présents dans le classement des buteurs d'une compétition :
+    [rang au sein du LOSC, joueur, club, buts, buts sur penalty]."""
     page = telecharger(url)
     debut = page.find("<tbody", page.find("<table"))
     fin = page.find("</tbody>", debut)
@@ -335,7 +337,7 @@ def lire_buteurs(url: str) -> list:
             continue
         club = re.search(r'alt="([^"]*)"', cases[1])
         club = htmllib.unescape(club.group(1)) if club else ""
-        if joli_nom(club) != US:  # on ne garde que les joueurs du PSG
+        if joli_nom(club) != US:  # on ne garde que les joueurs du LOSC
             continue
         try:
             buts, penalties = int(nettoie(cases[2])), int(nettoie(cases[3]))
@@ -343,7 +345,7 @@ def lire_buteurs(url: str) -> list:
             continue
         joueurs.append([nettoie(cases[1]), club, buts, penalties])
     if not joueurs:
-        raise RuntimeError("aucun joueur du PSG dans le classement des buteurs.")
+        raise RuntimeError("aucun joueur du LOSC dans le classement des buteurs.")
     joueurs.sort(key=lambda j: -j[2])
     lignes = []
     for i, (nom, club, buts, penalties) in enumerate(joueurs):
@@ -362,14 +364,14 @@ def maj_buteurs(data: dict) -> str:
     for ancienne in ("scorers_l1", "scorers_ucl"):  # anciennes clés (tous clubs confondus)
         data.pop(ancienne, None)
     data["scorers_source"] = "classements des buteurs de foot-direct.com (40 premiers buteurs de chaque compétition)"
-    return f"meilleurs buteurs du PSG lus ({' + '.join(lus)} joueurs)"
+    return f"meilleurs buteurs du LOSC lus ({' + '.join(lus)} joueurs)"
 
 
 # ---------------------------------------------------------------- programme
 def main() -> int:
     data = charger()
     cles = ("matches", "rank", "standings", "standings_zones", "standings_ucl", "standings_ucl_zones",
-            "scorers_psg_l1", "scorers_psg_ucl", "fd_comp")
+            "scorers_losc_l1", "scorers_losc_ucl", "fd_comp")
     avant = json.dumps({k: data.get(k) for k in cles}, ensure_ascii=False)
     # les classements sont lus à chaque fois, indépendamment des matchs
     for nom, fonction in (("Ligue 1", maj_classement), ("Ligue des Champions", maj_classement_ucl),
