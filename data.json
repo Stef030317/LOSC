@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T17:10+01:00",
+ "updated": "2026-12-07T17:13+01:00",
  "sources": "foot-direct.com, page de l'équipe du LOSC (mise à jour automatique).",
  "rank": 6,
  "matches": [
@@ -73,7 +73,7 @@
    "LOSC",
    "Real Bétis",
    "2-3",
-   "Autre"
+   "Ligue des Champions · J1"
   ],
   [
    "2026-09-13",
@@ -105,7 +105,7 @@
    "Arsenal FC",
    "LOSC",
    "3-0",
-   "Autre"
+   "Ligue des Champions · J2"
   ],
   [
    "2026-10-17",
@@ -121,7 +121,7 @@
    "LOSC",
    "Galatasaray SK",
    "2-4",
-   "Autre"
+   "Ligue des Champions · J3"
   ],
   [
    "2026-10-25",
@@ -249,7 +249,7 @@
    "AS Rome",
    "LOSC",
    "",
-   "Autre"
+   "Ligue des Champions · J8"
   ],
   [
    "2027-01-31",
@@ -1150,6 +1150,21 @@
   "5290718682078739060": "Ligue 1",
   "3571155886549627100": "Ligue des Champions · J7",
   "2037716424866736826": "Ligue 1",
-  "3196022245507798180": "Ligue 1"
+  "3196022245507798180": "Ligue 1",
+  "2486807653574932805": "Ligue des Champions · J3",
+  "6477039950537536057": "Ligue des Champions · J8",
+  "7930008183217343108": "Ligue 1",
+  "3214125459162727969": "Ligue 1",
+  "667151594483220506": "Ligue des Champions · J2",
+  "401943238499476830": "Ligue 1",
+  "2138264200572765003": "Ligue 1",
+  "322380380883569986": "Ligue 1",
+  "4053973988615954355": "Ligue 1",
+  "3013654236744114341": "Ligue 1",
+  "2963261818421735199": "Ligue 1",
+  "493670155485077428": "Ligue 1",
+  "8003846677434409688": "Ligue 1",
+  "2699470533246284857": "Ligue des Champions · J1",
+  "1393779783985535176": "Ligue 1"
  }
 }
