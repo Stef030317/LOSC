@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T12:51+01:00",
+ "updated": "2026-12-22T00:07+01:00",
  "sources": "foot-direct.com, page de l'équipe du LOSC (mise à jour automatique).",
  "rank": 7,
  "matches": [
@@ -218,6 +218,14 @@
    "Strasbourg",
    "",
    "Ligue 1"
+  ],
+  [
+   "2027-01-09",
+   "20:00",
+   "LOSC",
+   "Troyes",
+   "",
+   "Coupe de France · 16èmes de finale"
   ],
   [
    "2027-01-15",
@@ -1183,6 +1191,7 @@
   "5054557041247678448": "Ligue 1",
   "2111839381365114060": "Ligue 1",
   "2386080324248882046": "Ligue 1",
-  "1754136561878779433": "Ligue 1"
+  "1754136561878779433": "Ligue 1",
+  "3528125919787118677": "Coupe de France · 16èmes de finale"
  }
 }
